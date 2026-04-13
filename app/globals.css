@@ -1,26 +1,360 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #fffef2;
+  --color-foreground: #1a1a1a;
+  --color-hc-red: #ec3750;
+  --color-hc-orange: #ff8c37;
+  --color-hc-yellow: #f1c40f;
+  --color-hc-green: #33d6a6;
+  --color-hc-cyan: #5bc0de;
+  --color-hc-blue: #338eda;
+  --color-hc-purple: #a633d6;
+  --color-hc-pink: #ff6ec7;
+  --color-border: #1a1a1a;
+  --color-surface: #ffffff;
+  --color-muted: #555555;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light only;
+  background: #fffef2;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fffef2 !important;
+  color: #1a1a1a !important;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-hc-yellow);
+  color: #1a1a1a;
+}
+
+/* ── Neobrutalist Card ── */
+.nb-card {
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  box-shadow: 6px 6px 0px var(--color-border);
+  padding: 1.75rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nb-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--color-border);
+}
+
+.nb-card-flat {
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  box-shadow: 6px 6px 0px var(--color-border);
+  padding: 1.75rem;
+}
+
+/* Colored variants */
+.nb-card-green {
+  background: #b8f4d9;
+}
+.nb-card-yellow {
+  background: #fff3a8;
+}
+.nb-card-blue {
+  background: #bde0fe;
+}
+.nb-card-pink {
+  background: #ffd6e8;
+}
+.nb-card-orange {
+  background: #ffd4a8;
+}
+.nb-card-purple {
+  background: #e4c6f5;
+}
+.nb-card-red {
+  background: #ffb3b3;
+}
+.nb-card-cyan {
+  background: #b8f0f9;
+}
+
+/* ── Neobrutalist Button ── */
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border: 3px solid var(--color-border);
+  box-shadow: 4px 4px 0px var(--color-border);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.nb-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-border);
+}
+
+.nb-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-border);
+}
+
+.nb-btn-red {
+  background: var(--color-hc-red);
+  color: #fff;
+}
+
+.nb-btn-green {
+  background: var(--color-hc-green);
+  color: #1a1a1a;
+}
+
+.nb-btn-yellow {
+  background: var(--color-hc-yellow);
+  color: #1a1a1a;
+}
+
+.nb-btn-white {
+  background: var(--color-surface);
+  color: #1a1a1a;
+}
+
+/* ── Badge / Pill ── */
+.nb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: var(--font-mono), monospace;
+  border: 2px solid var(--color-border);
+  box-shadow: 3px 3px 0px var(--color-border);
+  background: var(--color-surface);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ── Step Number ── */
+.nb-step {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  border: 3px solid var(--color-border);
+  box-shadow: 4px 4px 0px var(--color-border);
+  font-family: var(--font-mono), monospace;
+  flex-shrink: 0;
+}
+
+/* ── FAQ ── */
+.nb-faq {
+  border: 3px solid var(--color-border);
+  box-shadow: 4px 4px 0px var(--color-border);
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nb-faq:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-border);
+}
+
+.nb-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.4rem;
+  background: var(--color-surface);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-foreground);
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.nb-faq-q:hover {
+  background: #f5f5e8;
+}
+
+.nb-faq-a {
+  padding: 0 1.4rem 1.15rem;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+
+/* ── Marquee ── */
+.marquee-wrapper {
+  overflow: hidden;
+  border-top: 3px solid var(--color-border);
+  border-bottom: 3px solid var(--color-border);
+  background: var(--color-hc-yellow);
+  padding: 0.65rem 0;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 2.5rem;
+  animation: marqueeScroll 25s linear infinite;
+  width: max-content;
+  font-weight: 900;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1a1a1a;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Thick divider ── */
+.nb-divider {
+  height: 3px;
+  background: var(--color-border);
+  margin: 0;
+}
+
+/* ── Sticker decorations ── */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-weight: 900;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2.5px solid var(--color-border);
+  box-shadow: 3px 3px 0px var(--color-border);
+  position: absolute;
+}
+
+/* ── Scroll fade in ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Checklist ── */
+.nb-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+
+.nb-check-box {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid var(--color-border);
+  box-shadow: 2px 2px 0px var(--color-border);
+  background: var(--color-hc-green);
+  font-size: 0.8rem;
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+/* ── Grid pattern bg ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(26,26,26,0.06) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(26,26,26,0.06) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+}
+
+/* ── Zigzag decoration ── */
+.zigzag {
+  width: 100%;
+  height: 20px;
+  background:
+    linear-gradient(135deg, var(--color-background) 33.33%, transparent 33.33%) 0 0,
+    linear-gradient(225deg, var(--color-background) 33.33%, transparent 33.33%) 0 0;
+  background-size: 20px 20px;
+  background-position: top;
+}
+
+/* ── Footer link ── */
+.nb-footer-link {
+  color: var(--color-foreground);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.nb-footer-link:hover {
+  border-bottom-color: var(--color-border);
+}
+
+/* ── Icon box ── */
+.nb-icon-box {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  border: 2.5px solid var(--color-border);
+  box-shadow: 3px 3px 0px var(--color-border);
+  margin-bottom: 1rem;
+}
+
+/* ── Hack Club Flag tag ── */
+.nb-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 3px solid var(--color-border);
+  box-shadow: 4px 4px 0px var(--color-border);
+  background: var(--color-hc-red);
+  color: #fff;
+}
+
+/* ── Image brutalist frame ── */
+.nb-image-frame {
+  border: 3px solid var(--color-border);
+  box-shadow: 8px 8px 0px var(--color-border);
+  overflow: hidden;
 }
